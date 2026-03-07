@@ -6,29 +6,46 @@ import java.math.BigDecimal;
 
 public class BookExample {
     public static void main(String[] args) {
-        // Создаем книгу
+        // Создаю объект книги.
+// Это обычный Java-объект, который соответствует таблице books в базе.
         Book book = new Book();
+
+
+          // Заполняю поля книги.
+         // Эти значения потом будут записаны в базу данных.
         book.setTitle("Introduction to Java");
         book.setAuthor("JetBrains");
         book.setPublisher("E-Docs");
         book.setPublishYear(2026);
-        book.setPrice(new BigDecimal("0.00"));
 
-/*
-        // Сохраняем - JPA сам сгенерирует SQL!
+
+// Сохраняю книгу в базу.
+// saveBook - это метод, который использует JPA и внутри делает INSERT в таблицу.
         BookJpaExample.saveBook(book);
-        System.out.println("Книга сохранена с ID: " + book.getId());
 
-        // Получаем (ищем в БД)
-        Book foundBook = BookJpaExample.findBookById(book.getId());
-        System.out.println("Найденная книга: " + foundBook);
-*/
-        Book foundBook = BookJpaExample.findBookByTitle(book.getTitle());
-        if (foundBook != null) {
-            System.out.println("Найдена книга: " + foundBook);
-        } else {
-            System.out.println("Книга " + book.getTitle() + " не найдена!");
-        }
 
+        // Проверяю, что книга действительно сохранилась.
+        // Ищу книгу по её id и вывожу результат в консоль.
+        System.out.println(BookJpaExample.findBookById(book.getId()));
+
+
+        // меняю цену книги.
+        book.setPrice(new BigDecimal("9.99"));
+
+
+       // updateBook - метод, который делает UPDATE.
+        BookJpaExample.updateBook(book);
+
+
+        // findAllBooks - это метод, который выполняет JPQL запрос и возвращает список книг.
+        System.out.println(BookJpaExample.findAllBooks());
+
+
+       //deleteBook - это метод, который удаляет в базе.
+        BookJpaExample.deleteBook(book.getId());
+
+
+         // Закрываю EntityManagerFactory в конце работы приложения.
+        BookJpaExample.close();
     }
 }
